@@ -9,7 +9,7 @@ from src.analyse import (
 )
 from src.visualise import save_charts
 
-RAW_PATH = Path("data/raw/MP_20261210.csv")
+RAW_PATH = Path("data/raw")
 PROCESSED_DIR = Path("data/processed")
 
 
