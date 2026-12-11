@@ -14,20 +14,20 @@ EXPECTED_COLUMNS = [
 
 
 def load_raw(path: str | Path) -> pd.DataFrame:
-    """Load raw WESM RTD CSV as strings and verify the expected schema.
-
-    Reading all columns as text prevents silent type-coercion bugs before
-    the cleaning module runs. Fails fast if the file is missing, empty,
-    or missing required columns.
-    """
+    """Load one raw WESM RTD CSV or combine all CSVs in a directory as strings."""
     filepath = Path(path)
-    try:
-        raw = pd.read_csv(filepath, dtype=str)
-    except FileNotFoundError:
-        raise SystemExit(f"Missing {filepath}: see README.md for data placement.")
+    files = sorted(filepath.glob("*.csv")) if filepath.is_dir() else ([filepath] if filepath.exists() else [])
+    if not files:
+        raise SystemExit(f"Missing CSV files in {filepath}: see README.md for data placement.")
 
-    raw.columns = raw.columns.str.strip()
-    missing = set(EXPECTED_COLUMNS) - set(raw.columns)
-    assert not missing, f"Schema changed: missing columns {missing}"
-    assert len(raw) > 0, "Loaded an empty file"
+    frames = []
+    for f in files:
+        df = pd.read_csv(f, dtype=str)
+        df.columns = df.columns.str.strip()
+        missing = set(EXPECTED_COLUMNS) - set(df.columns)
+        assert not missing, f"Schema changed in {f.name}: missing columns {missing}"
+        frames.append(df)
+
+    raw = pd.concat(frames, ignore_index=True)
+    assert len(raw) > 0, "Loaded empty data"
     return raw
