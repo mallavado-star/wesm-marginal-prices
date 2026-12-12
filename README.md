@@ -21,7 +21,7 @@ wesm-marginal-prices/
 ├── data/
 │   └── raw/                  # Daily IEMOP RTD Marginal Price CSVs (Oct 26 – Nov 25, 2026)
 ├── notebooks/
-│   └── 01-explore.ipynb      # Google Colab / Jupyter exploratory analysis & visualizations
+│   └── 01-WESM_clearing_price.ipynb      # Google Colab / Jupyter exploratory analysis & visualizations
 ├── src/                      # Modular data loading, cleaning, and pipeline scripts
 ├── tests/                    # Automated unit tests (pytest)
 ├── requirements.txt          # Python dependencies
