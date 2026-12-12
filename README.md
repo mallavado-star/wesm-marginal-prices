@@ -26,3 +26,20 @@ wesm-marginal-prices/
 ├── tests/                    # Automated unit tests (pytest)
 ├── requirements.txt          # Python dependencies
 └── README.md
+
+## How to Run
+
+### Option 1: Google Colab
+1. Click the **Open in Colab** badge above or open [`notebooks/01-WESM_clearing_price.ipynb`](https://colab.research.google.com/github/mallavado-star/wesm-marginal-prices/blob/main/notebooks/01-WESM_clearing_price.ipynb).
+2. Run all cells and upload the 31 daily IEMOP `MP_*.csv` files when prompted in Step 1.
+
+### Option 2: Local / GitHub Codespaces
+```bash
+# Install pinned dependencies
+python -m pip install --only-binary=:all: -r requirements.txt
+
+# Run unit tests
+python -m pytest -v
+
+# Execute the analysis pipeline
+python -m src.pipeline
